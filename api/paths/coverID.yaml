@@ -1,0 +1,20 @@
+get:
+  tags:
+    - cover
+  description: Gibt das Cover mit der ID zurück
+  summary: Gibt die Daten zum ausgewählten Cover zurück
+  parameters:
+    - name: coverID
+      in: path
+      description: ID vom ausgesuchten Cover
+      required: true
+      schema:
+        type: integer
+        format: Int64
+  responses:
+    200:
+      description: Cover
+      content:
+        application/json:
+          schema:
+            $ref: '../components/cover.yaml#/components/schemas/cover'

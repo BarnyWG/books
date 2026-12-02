@@ -1,0 +1,59 @@
+    get:
+      tags:
+        - bindung
+      description: Gibt die Art verfügbaren Bindungsarten zurück
+      summary: Liefert alle verfügbaren Bindungen zurück.
+      responses:
+        200:
+          description: Bindungsarten
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../components/bind.yaml#/components/schemas/bindung'
+    
+  #  put:
+   #   description:  Schreibt eine neue Bindung in die Datenbank
+    
+    post: 
+      tags:
+        - bindung
+      summary: Fügt eine neuen Bindungsart ein  
+      description: Legt eine neue Bindungsart an
+      operationId: addBindung
+      parameters:
+        - name: bindung
+          in: header
+          description: Name der anzulegenden Bindung
+          required: true
+          schema:
+            type: string
+            format: string
+            example: Fadenbindung
+
+      requestBody:
+        description: Neue Bindungsart anlegen
+        content:
+          application/json:
+            schema:
+                $ref: '../components/bind.yaml#/components/schemas/bindung'
+        required: true
+      
+      responses:
+        201:
+          description: Bindungsart
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '../components/bind.yaml#/components/schemas/bindung'
+        404:
+          description: Konnte nicht erstellt werden
+        default:
+          description: error payload
+          content:
+            text/html:
+              schema:
+                $ref: '../components/error.yaml#/components/schemas/GeneralError'

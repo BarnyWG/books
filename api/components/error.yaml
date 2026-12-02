@@ -1,0 +1,18 @@
+components:
+  schemas:
+    GeneralError:
+      type: object
+      properties:
+        error:
+          type: string
+          maxLength: 32
+          pattern: '\w*'
+          example: Something went wrong !
+
+  responses:
+    GeneralError:
+      description: General Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/GeneralError'

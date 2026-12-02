@@ -183,33 +183,36 @@ if(!$alles_io) # wenn Daten unvollständig abbruch
   exit();
 }
 
-# Buch updaten erfolgsmeldung geben
+# Buch updaten erfolgsmeldung geben wenn datensaetze unveraendert bleiben gibt es eine 0 zurueck
 anbindung_db($verbindung);
 $sqlstr="UPDATE book SET bo_title='{$c_bo_title}',bo_print_run='{$c_bo_print_run}', bo_isbn='{$c_bo_isbn}', bo_height='{$c_bo_height}'" .
 		", bo_width='{$c_bo_width}', bo_deep='{$c_bo_deep}', bo_weight_gr='{$c_bo_weight_gr}', bo_price='{$c_bo_price}', bo_co_id='{$c_bo_co_id}'" .
 		", bo_ge_id='{$c_bo_ge_id}', bo_pb_id='{$c_bo_pb_id}', bo_st_id='{$c_bo_st_id}', bo_st_id_dc='{$c_bo_st_id_dc}', bo_has_dc={$c_bo_has_dc}, bo_has_read={$c_bo_has_read}".
 		", bo_bi_id='{$c_bo_bi_id}', bo_bs_id='{$c_bo_bs_id}', bo_conferred='{$c_bo_conferred}', bo_comment='{$c_bo_comment}' " .
 		"WHERE bo_id='{$c_bo_id}'";
-#echo "$sqlstr<br>";
-$io=$verbindung->exec($sqlstr) or fehlermeldung($verbindung->errorInfo());
-if ($io)
+# echo "$sqlstr<br>";
+
+$io=$verbindung->exec($sqlstr);# or fehlermeldung($verbindung->errorInfo());
+
+# echo 'Autoren Löschen';
+# alle Autoren verbindungen löschen
+$sqlstr="DELETE FROM ll_bo_au WHERE ll_bo_au_bo_id='{$c_bo_id}'";
+$verbindung->exec($sqlstr);# wenn keine autoren dann 0 und fehler also unterdrücken# or fehlermeldung($verbindung->errorInfo());    	
+
+# Autoren vorhanden dann setzen
+if(isset($au_id))
 {
-    # alle Autoren verbindungen löschen
-    $sqlstr="DELETE FROM ll_bo_au WHERE ll_bo_au_bo_id='{$c_bo_id}'";
-    $verbindung->exec($sqlstr) or fehlermeldung($verbindung->errorInfo());    	
-	# Neu verbinden Autoren
-	if($autor)
-	{
 		foreach($au_id as $au)
 		{
 			$sqlstr="INSERT INTO ll_bo_au (ll_bo_au_au_id,ll_bo_au_bo_id) VALUES ('{$au}','{$c_bo_id}')";
-        	$verbindung->exec($sqlstr) or fehlermeldung($verbindung->errorInfo());
+      $verbindung->exec($sqlstr) or fehlermeldung($verbindung->errorInfo());
 		}
-	}	
-  html_kopf();
-  echo "Das Buch wurde erfolgreich in der Datenbank überarbeitet!";
-  html_fuss();
-}
+    # echo 'autoren neu verbunden';
+}	
+html_kopf();
+echo "Das Buch wurde erfolgreich in der Datenbank überarbeitet!";
+html_fuss();
+
 
 anbindung_schliessen($verbindung);
 exit();

@@ -1,0 +1,42 @@
+openapi: '3.0.4'
+info:
+  title: Books Datenbank
+  version: '1.0'
+servers:
+  - url: http://127.0.0.1/books/api/v1
+tags:
+  - name: book
+    description: Alles zu den Büchern
+  - name: bindung
+    description: Bindungsarten
+paths:
+  /book:
+    $ref: 'paths/book.yaml'
+
+  /book/{bookID}:
+    $ref: 'paths/bookID.yaml'
+
+  /bind:
+    $ref: 'paths/bind.yaml'
+
+  /bind/{bindID}:
+    $ref: 'paths/bindID.yaml'
+
+  /autor:
+    $ref: 'paths/autor.yaml'
+
+  /autor/{autorID}:
+    $ref: 'paths/autorID.yaml'
+
+  /cover:
+    $ref: 'paths/cover.yaml'
+    
+  /cover/{coverID}:
+    $ref: 'paths/coverID.yaml'
+
+components:
+  responses:
+    NotFound:
+      description: Entity not found.
+    IllegalInput:
+      description: Illegal input for operation.

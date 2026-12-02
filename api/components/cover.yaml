@@ -1,0 +1,17 @@
+components:  
+  schemas:
+    cover:
+      type: object
+      required:
+        - cover
+      properties:
+        cover: 
+          type: integer
+          format: longint
+          readOnly: true
+          example: 27
+        covertype: 
+          type: string
+          maxLength: 50
+          pattern: '\w*'
+          example: Hardcover

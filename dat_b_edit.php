@@ -159,7 +159,7 @@ echo $c_st_name." "; ?><input type="button" value="Löschen" onclick="raus_r('ze
 <b>Verleihstatus:</b><br />
 <input type="text" name="c_bo_conferred" value="<?php echo $c_bo_conferred; ?>" size="40" maxlength="40" /><br /><br /> 
 <b>Autor(en):</b><span id="ziel_a"><?php
-if($autor)
+if(isset($c_au_lastname))
 {
 	for($i=0;$i<count($c_au_lastname);$i++)
 	{
@@ -172,7 +172,7 @@ if($autor)
     	echo '<input id="au_id'.$t.'" type="hidden" name="au_id'.$t.'" value="'.$c_au_id[$i].'" />';
 		echo "</span>";
 	}
-}	
+}
 ?></span><br />
 <span class="button" onclick="search_data('autor');">Suche Autor</span> <span class="button" onclick="new_data('autor');">Neuer Autor</span><br /><br />
 <b>Buchserie: </b><span id="ziel_s"><?php if($c_bo_bs_id){?><span id="zeile_s1">
@@ -198,7 +198,19 @@ if($autor)
 <span class="button" onclick="search_data('bind');">Suche Bindung</span> <span class="button" onclick="new_data('bind');">Neue Bindung</span><br /> <br /> 
 <input type="button" onclick="formular_senden();" name="dummy" value="Update" />
 <input type="hidden" name="anzahl_r" value="<?php if($c_bo_st_id) echo '1'; else echo '0';?>" />
+<?php
+if(isset($c_au_lastname))
+{
+?>	
 <input type="hidden" name="anzahl_a" value="<?php if($autor){if(count($c_au_lastname)) echo count($c_au_lastname);} else echo '0';?>"  />
+<?php
+}
+else{
+?>	
+<input type="hidden" name="anzahl_a" value="0"/>
+<?php
+}
+?>
 <input type="hidden" name="anzahl_r_dc" value="<?php if($c_bo_st_id_dc) echo '1'; else echo '0';?>" />
 <input type="hidden" name="anzahl_s" value="<?php if($c_bo_bs_id) echo '1'; else echo '0';?>" />
 <input type="hidden" name="anzahl_v" value="<?php if($c_bo_pb_id) echo '1'; else echo '0';?>" />

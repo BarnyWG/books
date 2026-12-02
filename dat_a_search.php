@@ -70,7 +70,7 @@ if($result->rowCount()>0)
         echo '</tr>';
         echo "\n";
 	  }
-      if($mode == 'loesch')   # erzeuge L�schen -Zeile
+      if($mode == 'loesch')   # erzeuge Loeschen -Zeile
       {
         echo '<tr class="drill_in" onclick="';
         echo "parent.display('dat_a_loesch.php?zurueck=edit&suche={$suche}&c_au_id=";
@@ -91,7 +91,7 @@ if($result->rowCount()>0)
         echo '</tr>';
         echo "\n";
 	  }
-      if($mode == 'holen')   # erzeuge �bertragen Zeile
+      if($mode == 'holen')   # erzeuge Uebertragen Zeile
       {
         echo '<tr class="drill_in" onclick="';
         echo "parent.links.uebernehme_a('";

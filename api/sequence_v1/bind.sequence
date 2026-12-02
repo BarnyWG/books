@@ -1,4 +1,4 @@
     {
-        "bind":"%bi_id%",
+        "bind":%bi_id%,
         "name":"%bi_type%"
     }

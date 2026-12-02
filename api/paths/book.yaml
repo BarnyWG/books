@@ -1,0 +1,21 @@
+get:
+  tags:
+    - book
+  description: Listet alle Bücher der Datenbank
+  summary: Liefert alle Bücher zurück
+  operationId: getAllBooks
+  responses:
+    200:
+      description: Buchdaten
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/book.yaml#/components/schemas/book'
+    default:
+      description: error payload
+      content:
+        text/html:
+          schema:
+            $ref: '../components/error.yaml#/components/schemas/GeneralError' 

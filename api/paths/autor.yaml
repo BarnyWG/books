@@ -1,0 +1,14 @@
+get:
+  tags:
+   - autor
+  description: Gibt die verfügbaren Autoren und Herausgeber zurück
+  summary: Liefert alle verfügbaren Autoren zurück.
+  responses:
+    200:
+      description: Autoren
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/autor.yaml#/components/schemas/autor'

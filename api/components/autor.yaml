@@ -1,0 +1,27 @@
+components:  
+  schemas:
+   autor:
+      type: object
+      required:
+        - autor
+      properties:
+        autor: 
+          type: integer
+          format: longint
+          readOnly: true
+          example: 27
+        firstname: 
+          type: string
+          maxLength: 50
+          pattern: '\w*'
+          example: Terry
+        lastname: 
+          type: string
+          maxLength: 50
+          pattern: '\w*'
+          example: Pratchett
+        biografie: 
+          type: string
+          maxLength: 255
+          pattern: '\w*'
+          example: Lebte in England

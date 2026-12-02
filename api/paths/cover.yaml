@@ -1,0 +1,14 @@
+get:
+  tags:
+    - cover
+  description: Gibt die verfügbaren Coverarten
+  summary: Liefert alle verfügbaren Covers zurück.
+  responses:
+    200:
+      description: Cover
+      content:
+        application/json:
+          schema:
+            type: array
+            items:
+              $ref: '../components/cover.yaml#/components/schemas/cover'

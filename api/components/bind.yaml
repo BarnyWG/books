@@ -1,0 +1,17 @@
+components:  
+  schemas:
+    bindung:
+      type: object
+      required:
+        - bindung
+      properties:
+        bind: 
+          type: integer
+          format: longint
+          readOnly: true
+          example: 27
+        name: 
+          type: string
+          maxLength: 20
+          pattern: '\w*'
+          example: Leimbindung

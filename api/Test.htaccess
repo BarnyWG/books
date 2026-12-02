@@ -1,0 +1,13 @@
+<IfModule mod_headers.c>
+    # Erlaube alle Ursprünge
+    Header set Access-Control-Allow-Origin "*"
+    
+    # Erlaube bestimmte Methoden
+    Header set Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE"
+    
+    # Erlaube bestimmte Header
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With"
+    
+    # Optional: Erlaube Credentials (Cookies, HTTP Auth)
+    Header set Access-Control-Allow-Credentials "true"
+</IfModule>

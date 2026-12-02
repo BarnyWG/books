@@ -7,14 +7,14 @@ function allBooks() {
     $result=$verbindung->query("SELECT * from book");
     $i2 = $result->rowCount();
     $t2 = 0;
-    $all = '{';
+    $all = '{ "books" : [';
     if($result->rowCount()){ # Buch gefunden Anpassung im String vornehmen
 
     	$zeilen=$result->fetchAll(PDO::FETCH_OBJ);
  
         foreach($zeilen as $ergebnis){
             $CopyOfSequence = $sequence;
-        # eventuell anstatt der reinen zahlen z.B. 'HTTP://books/restful/autor/1' also Resorcelinks bei allen IDs
+        # eventuell anstatt der reinen zahlen z.B. 'HTTP://books/restful/autor/1' also Resourcelinks bei allen IDs
             $CopyOfSequence=str_replace('%bo_id%',stripslashes($ergebnis->bo_id), $CopyOfSequence);
             $CopyOfSequence=str_replace('%bo_co_id%',stripslashes($ergebnis->bo_co_id), $CopyOfSequence);
             $CopyOfSequence=str_replace('%bo_ge_id%',stripslashes($ergebnis->bo_ge_id), $CopyOfSequence);
@@ -62,7 +62,7 @@ function allBooks() {
         }  # alle Bücher geholt
     }
     #Rückgabe alle Bücher als JSON 
-    return $all .='}';
+    return $all .=']}';
 }
 return 'error'
 # Thats all Folks
